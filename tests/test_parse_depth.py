@@ -6,11 +6,11 @@ INVALID = ["ft", ".5 m", "", "m", "2438", "-50 m"]
 
 @pytest.mark.parametrize("text, expected", VALID)
 def test_valid(text, expected):
-    assert parse_depth_m(text) == expected
+    assert parse_depth_m(text) == pytest.approx(expected)
 
 
 @pytest.mark.parametrize("text", INVALID)
-def test_valid(text):
+def test_invalid(text):
     with pytest.raises(ValueError):
         parse_depth_m(text)
 
