@@ -25,6 +25,4 @@ def parse_depth_m(text: str) -> float:
     if unit == "ft":
         depth = depth * 0.3048
 
-    print(depth)
-
     return depth
