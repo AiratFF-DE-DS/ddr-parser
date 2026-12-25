@@ -18,3 +18,12 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
+
+[tool.ruff.lint]
+extend-select = [
+  "UP",  # pyupgrade
+  "E",   # pydocstyle
+  "F",
+  "I",
+  "B"
+]
