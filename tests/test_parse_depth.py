@@ -1,8 +1,10 @@
-from ddr_parser.parse_depth_m import parse_depth_m
 import pytest
+
+from ddr_parser.parse_depth_m import parse_depth_m
 
 VALID = [("2000.0 m", 2000.0), ("3000 ft", 914.4), ("3,000 ft", 914.4)]
 INVALID = ["ft", ".5 m", "", "m", "2438", "-50 m"]
+
 
 @pytest.mark.parametrize("text, expected", VALID)
 def test_valid(text, expected):
@@ -15,19 +17,15 @@ def test_invalid(text):
         parse_depth_m(text)
 
 
-#def test_parse_depth_m():
+# def test_parse_depth_m():
 #    assert parse_depth_m("2000 m") == 2000.0
 
-#def test_parse_depth_ft():
+# def test_parse_depth_ft():
 #    assert parse_depth_m("3000 ft") == pytest.approx(914.4)
 
-#def test_parse_depth_ft_comma():
+# def test_parse_depth_ft_comma():
 #    assert parse_depth_m("3,000 ft") == pytest.approx(914.4)
 
-#def test_no_value():
+# def test_no_value():
 #    with pytest.raises(ValueError):
 #        parse_depth_m("")
-
-
-
-
