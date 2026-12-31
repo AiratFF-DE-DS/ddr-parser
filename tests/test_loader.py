@@ -30,7 +30,7 @@ def test_invalid_path(invalid_ddr_path: Path):
 
 
 @pytest.mark.skipif(
-    condition=Path.exists(VOLVE_DIR), reason="Volve data not on this machine"
+    condition=not Path.exists(VOLVE_DIR), reason="Volve data not on this machine"
 )
 @pytest.mark.parametrize("ddr_path, expected", VALID)
 def test_valid_text(ddr_path: Path, expected: bool):
